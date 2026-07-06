@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gnmic-service
+  namespace: monitor
+  labels:
+    app: gnmic
+spec:
+  type: LoadBalancer
+  selector:
+    app: gnmic
+  ports:
+    - name: metrics
+      port: 9804
+      targetPort: 9804

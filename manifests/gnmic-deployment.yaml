@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gnmic
+  namespace: monitor
+  labels:
+    app: gnmic
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gnmic
+  template:
+    metadata:
+      labels:
+        app: gnmic
+    spec:
+      containers:
+        - name: gnmic
+          image: ghcr.io/openconfig/gnmic:latest
+          command:
+            - /app/gnmic
+          args:
+            - --config
+            - /gnmic-config/gnmic.yaml
+            - subscribe
+          ports:
+            - containerPort: 9804
+          volumeMounts:
+            - name: config-volume
+              mountPath: /gnmic-config
+      volumes:
+        - name: config-volume
+          configMap:
+            name: gnmic-config
